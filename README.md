@@ -1,13 +1,13 @@
-# SensMonitor IoT firmware 0.3.0-dev
+# SensMonitor IoT firmware 0.3.0
 
 Prebuilt firmware for ESP32 cellular boards that send sensor data to
 [SensMonitor](https://app.sensmonitor.com/).
 
 | | |
 | --- | --- |
-| Firmware version | 0.3.0-dev |
+| Firmware version | 0.3.0 |
 | ESP-IDF | 5.5.6 |
-| Source | [smonitor-iot](https://github.com/sensmonitor/smonitor-iot), commit `cbb0520` (2026-12-07) |
+| Built | 2026-12-09 |
 
 This folder always holds the latest version; earlier versions are in the
 history of the repository.
@@ -45,13 +45,12 @@ installer/             web installer files served at sensmonitor.com/firmware/
 | [`boards/lilygo/lilygo-t-sim7670-s3/`](boards/lilygo/lilygo-t-sim7670-s3/) | [LilyGO T-SIM7670G S3](https://sensmonitor.com/lilygo-iot-integrations/lilygo-t-sim7670g-s3-sensmonitor/) | SIM7670G | ESP32-S3 | 16MB | SDA 3, SCL 2 | build-tested |
 | [`boards/makerfabs/makerfabs-esp32s3-a7670x/`](boards/makerfabs/makerfabs-esp32s3-a7670x/) | [Makerfabs ESP32-S3 4G LTE CAT1 A7670X](https://sensmonitor.com/makerfabs-iot-integrations/makerfabs-esp32-s3-4g-lte-cat1-a7670x/) | A7670E / A7670SA | ESP32-S3 | 16MB | SDA 17, SCL 18 | build-tested |
 | [`boards/makerfabs/makerfabs-esp32s3-sim7670g/`](boards/makerfabs/makerfabs-esp32s3-sim7670g/) | [Makerfabs ESP32-S3 4G LTE CAT1 SIM7670G](https://sensmonitor.com/makerfabs-iot-integrations/makerfabs-esp32s3-4g-lte-cat1-sim7670g/) | SIM7670G | ESP32-S3 | 16MB | SDA 17, SCL 18 | build-tested |
-| [`boards/waveshare/waveshare-esp32s3-a7670e/`](boards/waveshare/waveshare-esp32s3-a7670e/) | [Waveshare ESP32-S3-A7670E-4G](https://sensmonitor.com/waveshare-iot-integrations/waveshare-esp32-s3-a7670e-4g/) | A7670E | ESP32-S3 | 16MB | - | build-tested |
-| [`boards/waveshare/waveshare-esp32s3-sim7670g/`](boards/waveshare/waveshare-esp32s3-sim7670g/) | [Waveshare ESP32-S3-SIM7670G-4G](https://sensmonitor.com/waveshare-iot-integrations/waveshare-esp32-s3-sim7670g-4g/) | SIM7670G | ESP32-S3 | 16MB | - | build-tested |
+| [`boards/waveshare/waveshare-esp32s3-a7670e/`](boards/waveshare/waveshare-esp32s3-a7670e/) | [Waveshare ESP32-S3-A7670E-4G](https://sensmonitor.com/waveshare-iot-integrations/waveshare-esp32-s3-a7670e-4g/) | A7670E | ESP32-S3 | 16MB | SDA 3, SCL 2 | build-tested |
+| [`boards/waveshare/waveshare-esp32s3-sim7670g/`](boards/waveshare/waveshare-esp32s3-sim7670g/) | [Waveshare ESP32-S3-SIM7670G-4G](https://sensmonitor.com/waveshare-iot-integrations/waveshare-esp32-s3-sim7670g-4g/) | SIM7670G | ESP32-S3 | 16MB | SDA 3, SCL 2 | build-tested |
 | [`boards/custom/custom-sm101/`](boards/custom/custom-sm101/) | [Custom SM-101](https://sensmonitor.com/devices/) | A7670E | ESP32-S3 | 8MB | SDA 3, SCL 2 | build-tested |
 
 *hardware-tested*: runs on the real board. *build-tested*: builds, not yet
-verified on hardware. The last part of the board folder is also the PlatformIO
-environment name.
+verified on hardware.
 Sensor I2C lists the GPIO pins the sensor is wired to; `-` means the sensor
 pins of this board are not confirmed yet: leave `profile` empty in
 `settings.csv`.
@@ -167,8 +166,6 @@ To check the downloaded files: `sha256sum -c SHA256SUMS` (Linux),
 
 ## Flash with PlatformIO
 
-### Prebuilt images
-
 PlatformIO includes esptool. Generate `nvs.bin` as described in
 [Device settings](#device-settings), then:
 
@@ -182,27 +179,6 @@ If the package is not installed yet (no ESP32 project was built before), run
 `pio pkg install -g -t platformio/tool-esptoolpy` first. The update and
 settings commands from [Flash with esptool](#flash-with-esptool) work the same
 way after `pio pkg exec -p tool-esptoolpy -- esptool.py`.
-
-### Build from source
-
-```bash
-git clone https://github.com/sensmonitor/smonitor-iot.git
-cd smonitor-iot
-git checkout cbb0520   # the source of these images
-cp sdkconfig.defaults.local.example sdkconfig.defaults.local
-# set CONFIG_SMONITOR_MODEM_APN and the sensor in sdkconfig.defaults.local
-pio run -e lilygo-t-sim7000g -t upload -t monitor
-```
-
-A source build takes the settings from `sdkconfig.defaults.local`, but only
-while the board holds no settings in NVS. If the board was flashed with
-`nvs.bin` or the web installer, erase it first:
-`pio run -e lilygo-t-sim7000g -t erase`.
-
-The supported ESP-IDF version is 5.5.6; the images in this folder are built
-with it. PlatformIO is the exception: it uses the newest ESP-IDF 5.5 release
-packaged for PlatformIO, which can be an earlier patch version. The repository
-README describes building with ESP-IDF (`idf.py`).
 
 ## Other flash tools
 
@@ -233,5 +209,5 @@ already contain them.
   `settings.csv` was empty. Fix it, generate `nvs.bin` again and write it.
 - **`DEVICE_NOT_REGISTERED`:** register the logged serial in the SensMonitor
   app.
-- More help: the [smonitor-iot README](https://github.com/sensmonitor/smonitor-iot#troubleshooting)
-  and the board pages linked in the table above.
+- More help: the board pages linked in the table above, or
+  [contact us](https://sensmonitor.com/contact/).

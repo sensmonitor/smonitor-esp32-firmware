@@ -1,6 +1,6 @@
 {
   "name": "SensMonitor IoT",
-  "version": "0.3.0-dev",
+  "version": "0.3.0",
   "new_install_prompt_erase": false,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -20,7 +20,7 @@
           "offset": 61440
         },
         {
-          "path": "smonitor_iot.bin?v=6cc5e5ccbf",
+          "path": "smonitor_iot.bin?v=4f14499b93",
           "offset": 131072
         }
       ]
