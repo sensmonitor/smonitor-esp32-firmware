@@ -1,0 +1,22 @@
+# SensMonitor web installer: serial port access for ESP32 boards on Linux.
+#
+# Gives the user logged in at the desktop access to the USB serial ports of
+# ESP32 boards (uaccess, no group change or logout needed) and keeps
+# ModemManager from probing them.
+#
+# Install:
+#   curl -fsSL https://sensmonitor.com/firmware/installer/70-sensmonitor-serial.rules \
+#     | sudo tee /etc/udev/rules.d/70-sensmonitor-serial.rules >/dev/null
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# then unplug and plug in the board.
+#
+# The file name must sort before 73-seat-late.rules, which applies uaccess.
+
+# Espressif native USB (ESP32-S2/S3/C3/C6 USB Serial/JTAG and CDC)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+# WCH CH340 / CH343 / CH9102
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+# Silicon Labs CP210x
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+# FTDI
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"

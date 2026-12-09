@@ -1,0 +1,170 @@
+{
+  "version": "0.3.0-dev",
+  "idf": "5.5.6",
+  "boards": [
+    {
+      "env": "lilygo-t-sim7000g",
+      "vendor": "LilyGO",
+      "name": "T-SIM7000G",
+      "url": "https://sensmonitor.com/lilygo-iot-integrations/lilygo-t-sim7000g/",
+      "modem": "SIM7000G",
+      "networks": [
+        "auto",
+        "lte_m",
+        "nb_iot",
+        "gprs"
+      ],
+      "status": "hardware-tested",
+      "sensor": true,
+      "chip": "ESP32",
+      "flash": "4MB",
+      "i2c": {
+        "sda": 21,
+        "scl": 22
+      },
+      "manifest": "boards/lilygo/lilygo-t-sim7000g/manifest.json?v=062079e4a8",
+      "image": "boards/lilygo/lilygo-t-sim7000g/board.webp?v=922668e8c8"
+    },
+    {
+      "env": "lilygo-t-sim7080-s3",
+      "vendor": "LilyGO",
+      "name": "T-SIM7080G S3",
+      "url": "https://sensmonitor.com/lilygo-iot-integrations/lilygo-t-sim7080g-s3/",
+      "modem": "SIM7080G",
+      "networks": [
+        "auto",
+        "lte_m",
+        "nb_iot"
+      ],
+      "status": "build-tested",
+      "sensor": true,
+      "chip": "ESP32-S3",
+      "flash": "4MB",
+      "i2c": {
+        "sda": 13,
+        "scl": 21
+      },
+      "manifest": "boards/lilygo/lilygo-t-sim7080-s3/manifest.json?v=0598125997",
+      "image": "boards/lilygo/lilygo-t-sim7080-s3/board.webp?v=b90a193fab"
+    },
+    {
+      "env": "lilygo-t-sim7670-s3",
+      "vendor": "LilyGO",
+      "name": "T-SIM7670G S3",
+      "url": "https://sensmonitor.com/lilygo-iot-integrations/lilygo-t-sim7670g-s3-sensmonitor/",
+      "modem": "SIM7670G",
+      "networks": [
+        "lte",
+        "auto"
+      ],
+      "status": "build-tested",
+      "sensor": true,
+      "chip": "ESP32-S3",
+      "flash": "16MB",
+      "i2c": {
+        "sda": 3,
+        "scl": 2
+      },
+      "manifest": "boards/lilygo/lilygo-t-sim7670-s3/manifest.json?v=e2b26a15f3",
+      "image": "boards/lilygo/lilygo-t-sim7670-s3/board.webp?v=8167d6e3a3"
+    },
+    {
+      "env": "makerfabs-esp32s3-a7670x",
+      "vendor": "Makerfabs",
+      "name": "ESP32-S3 4G LTE CAT1 A7670X",
+      "url": "https://sensmonitor.com/makerfabs-iot-integrations/makerfabs-esp32-s3-4g-lte-cat1-a7670x/",
+      "modem": "A7670E / A7670SA",
+      "networks": [
+        "lte",
+        "auto"
+      ],
+      "status": "build-tested",
+      "sensor": true,
+      "chip": "ESP32-S3",
+      "flash": "16MB",
+      "i2c": {
+        "sda": 17,
+        "scl": 18
+      },
+      "manifest": "boards/makerfabs/makerfabs-esp32s3-a7670x/manifest.json?v=d29c5203ca",
+      "image": "boards/makerfabs/makerfabs-esp32s3-a7670x/board.webp?v=0c141119ff"
+    },
+    {
+      "env": "makerfabs-esp32s3-sim7670g",
+      "vendor": "Makerfabs",
+      "name": "ESP32-S3 4G LTE CAT1 SIM7670G",
+      "url": "https://sensmonitor.com/makerfabs-iot-integrations/makerfabs-esp32s3-4g-lte-cat1-sim7670g/",
+      "modem": "SIM7670G",
+      "networks": [
+        "lte",
+        "auto"
+      ],
+      "status": "build-tested",
+      "sensor": true,
+      "chip": "ESP32-S3",
+      "flash": "16MB",
+      "i2c": {
+        "sda": 17,
+        "scl": 18
+      },
+      "manifest": "boards/makerfabs/makerfabs-esp32s3-sim7670g/manifest.json?v=c7a155022d",
+      "image": "boards/makerfabs/makerfabs-esp32s3-sim7670g/board.webp?v=e6f4a043ee"
+    },
+    {
+      "env": "waveshare-esp32s3-a7670e",
+      "vendor": "Waveshare",
+      "name": "ESP32-S3-A7670E-4G",
+      "url": "https://sensmonitor.com/waveshare-iot-integrations/waveshare-esp32-s3-a7670e-4g/",
+      "modem": "A7670E",
+      "networks": [
+        "lte",
+        "auto"
+      ],
+      "status": "build-tested",
+      "sensor": false,
+      "sensor_note": "The board has no dedicated sensor connector, so the installer image has no I2C pins. Build the firmware yourself with the I2C pins of your wiring.",
+      "chip": "ESP32-S3",
+      "flash": "16MB",
+      "manifest": "boards/waveshare/waveshare-esp32s3-a7670e/manifest.json?v=1e73253b87",
+      "image": "boards/waveshare/waveshare-esp32s3-a7670e/board.webp?v=6b91314a04"
+    },
+    {
+      "env": "waveshare-esp32s3-sim7670g",
+      "vendor": "Waveshare",
+      "name": "ESP32-S3-SIM7670G-4G",
+      "url": "https://sensmonitor.com/waveshare-iot-integrations/waveshare-esp32-s3-sim7670g-4g/",
+      "modem": "SIM7670G",
+      "networks": [
+        "lte",
+        "auto"
+      ],
+      "status": "build-tested",
+      "sensor": false,
+      "sensor_note": "The board has no dedicated sensor connector, so the installer image has no I2C pins. Build the firmware yourself with the I2C pins of your wiring.",
+      "chip": "ESP32-S3",
+      "flash": "16MB",
+      "manifest": "boards/waveshare/waveshare-esp32s3-sim7670g/manifest.json?v=2a0950ad06",
+      "image": "boards/waveshare/waveshare-esp32s3-sim7670g/board.webp?v=6972f21b5c"
+    },
+    {
+      "env": "custom-sm101",
+      "vendor": "Custom",
+      "name": "SM-101",
+      "url": "https://sensmonitor.com/devices/",
+      "modem": "A7670E",
+      "networks": [
+        "lte",
+        "auto"
+      ],
+      "status": "build-tested",
+      "sensor": true,
+      "chip": "ESP32-S3",
+      "flash": "8MB",
+      "i2c": {
+        "sda": 3,
+        "scl": 2
+      },
+      "manifest": "boards/custom/custom-sm101/manifest.json?v=d89f8b0ee4"
+    }
+  ]
+}

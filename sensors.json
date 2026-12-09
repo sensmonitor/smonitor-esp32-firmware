@@ -1,0 +1,6 @@
+[
+  { "slug": "bme280", "name": "BME280", "measures": "temperature, humidity, pressure", "addresses": ["0x76", "0x77"] },
+  { "slug": "bmp280", "name": "BMP280", "measures": "temperature, pressure", "addresses": ["0x76", "0x77"] },
+  { "slug": "sht31", "name": "SHT31", "measures": "temperature, humidity", "addresses": ["0x44", "0x45"] },
+  { "slug": "aht20", "name": "AHT20", "measures": "temperature, humidity", "addresses": ["0x38"] }
+]

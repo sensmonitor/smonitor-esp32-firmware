@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SensMonitor firmware installer (test page)</title>
+  <style>body { margin: 0; padding: 24px 20px; font-family: system-ui, sans-serif; }</style>
+</head>
+<body>
+<!-- SensMonitor firmware installer. Paste into an HTML element (Elementor
+     HTML widget or a Custom HTML block). It never needs to change: the form,
+     styles and scripts are loaded from /firmware/installer/ on this site. -->
+<div id="sm-installer"><p>Loading the firmware installer…</p></div>
+<noscript><p>The firmware installer needs JavaScript.</p></noscript>
+<script type="module">
+  const base = '/firmware/installer/';
+  const root = document.getElementById('sm-installer');
+  try {
+    const load = (file, as) => fetch(base + file, { cache: 'no-cache' })
+      .then((response) => {
+        if (!response.ok) throw new Error(file + ': HTTP ' + response.status);
+        return as === 'json' ? response.json() : response.text();
+      });
+    const [assets, form] = await Promise.all([load('assets.json', 'json'), load('fragment.html')]);
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = base + assets.css;
+    document.head.append(style);
+    root.innerHTML = form;
+    await import(base + assets.espWebTools);
+    await import(base + assets.installer);
+  } catch (error) {
+    console.error(error);
+    root.innerHTML = '<p>The firmware installer could not be loaded. Please try again later.</p>';
+  }
+</script>
+</body>
+</html>

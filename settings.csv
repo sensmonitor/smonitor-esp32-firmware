@@ -1,0 +1,21 @@
+key,type,encoding,value
+# SensMonitor IoT device settings. See README.md, "Device settings".
+# Generate nvs.bin:  python -m esp_idf_nvs_partition_gen generate settings.csv nvs.bin 0x6000
+# Values are decimal. Lines starting with # are ignored.
+smonitor,namespace,,
+schema,data,u8,1
+transport,data,u8,0
+sm_cell,namespace,,
+# Mobile network APN of your SIM card (required), e.g. internet
+apn,data,string,
+# 0 = no authentication, 1 = PAP (then set user and pass)
+auth,data,u8,0
+user,data,string,
+pass,data,string,
+# 0 = auto, 1 = LTE, 2 = LTE-M, 3 = NB-IoT, 4 = GPRS
+net,data,u8,0
+sm_i2c,namespace,,
+# Sensor: bme280, bmp280, sht31, aht20; empty = no sensor
+profile,data,string,
+# I2C address, decimal; 0 = sensor default
+addr,data,u8,0

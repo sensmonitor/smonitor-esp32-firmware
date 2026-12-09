@@ -1,0 +1,151 @@
+<!-- SensMonitor firmware installer form. Inserted by the loader in
+     wordpress-element.html; scripts and styles come from assets.json. -->
+<div class="inst">
+  <p class="inst-alert" id="inst-load-error" hidden></p>
+
+  <form id="inst-form" novalidate hidden>
+    <!-- 1. Board -->
+    <section class="inst-step">
+      <h2><span class="inst-num">1</span>Board</h2>
+      <div class="inst-row">
+        <label>Manufacturer
+          <select id="inst-vendor" required></select>
+        </label>
+        <label>Board
+          <select id="inst-board" required></select>
+        </label>
+      </div>
+      <div class="inst-board-info" id="inst-board-info"></div>
+    </section>
+
+    <!-- 2. Mode -->
+    <section class="inst-step">
+      <h2><span class="inst-num">2</span>Installation</h2>
+      <label class="inst-radio">
+        <input type="radio" name="mode" value="new" checked>
+        <span><strong>New installation</strong><br>
+        <span class="inst-muted">Erases the board and writes the firmware with the settings below.</span></span>
+      </label>
+      <label class="inst-radio">
+        <input type="radio" name="mode" value="update">
+        <span><strong>Update firmware only</strong><br>
+        <span class="inst-muted">Keeps the APN and sensor already stored on the board. Leave <em>Erase device</em> unchecked in the next dialog.</span></span>
+      </label>
+    </section>
+
+    <div id="inst-settings">
+      <!-- 3. Mobile network -->
+      <section class="inst-step">
+        <h2><span class="inst-num">3</span>Mobile network</h2>
+        <div class="inst-row">
+          <label>APN
+            <input id="inst-apn" type="text" maxlength="63" autocomplete="off" spellcheck="false"
+                   placeholder="e.g. internet" required>
+            <span class="inst-hint">From your mobile operator, for the SIM card in the board.</span>
+          </label>
+          <label>Network mode
+            <select id="inst-network"></select>
+          </label>
+        </div>
+        <details class="inst-advanced">
+          <summary>Advanced: APN username and password</summary>
+          <div class="inst-row">
+            <label>Authentication
+              <select id="inst-auth">
+                <option value="0">None</option>
+                <option value="1">PAP</option>
+              </select>
+            </label>
+            <span></span>
+          </div>
+          <div class="inst-row" id="inst-credentials" hidden>
+            <label>Username
+              <input id="inst-user" type="text" maxlength="63" autocomplete="off" spellcheck="false">
+            </label>
+            <label>Password
+              <input id="inst-pass" type="password" maxlength="63" autocomplete="off">
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <!-- 4. Sensor -->
+      <section class="inst-step">
+        <h2><span class="inst-num">4</span>I2C sensor</h2>
+        <div class="inst-row">
+          <label>Sensor
+            <select id="inst-sensor"></select>
+          </label>
+          <label>I2C address
+            <select id="inst-address"></select>
+          </label>
+        </div>
+        <p class="inst-hint" id="inst-sensor-info"></p>
+        <p class="inst-hint">Add the same sensor module to the device in the SensMonitor app.</p>
+      </section>
+    </div>
+
+    <p class="inst-alert" id="inst-error" hidden></p>
+
+    <div class="inst-note" id="inst-linux" hidden>
+      <strong>Linux: one-time setup.</strong> The browser needs access to the board's serial port.
+      Run this once, then unplug and plug in the board:
+      <pre><code>curl -fsSL https://sensmonitor.com/firmware/installer/70-sensmonitor-serial.rules \
+  | sudo tee /etc/udev/rules.d/70-sensmonitor-serial.rules &gt;/dev/null
+sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</code></pre>
+      It installs a <a href="https://sensmonitor.com/firmware/installer/70-sensmonitor-serial.rules" target="_blank" rel="noopener">udev rule</a>
+      that gives the logged-in user access to ESP32 USB serial ports and keeps ModemManager away from them.
+      Without it the browser reports <em>Failed to open serial port</em>.
+    </div>
+
+    <!-- Install -->
+    <section class="inst-install">
+      <esp-web-install-button id="inst-button">
+        <button slot="activate" type="button" class="inst-btn inst-btn--primary">Connect and install</button>
+        <span slot="unsupported" class="inst-alert">This browser cannot access USB devices. Use Chrome or Edge on a computer, or Chrome on Android. iPhone and iPad are not supported.</span>
+        <span slot="not-allowed" class="inst-alert">Flashing needs a secure (HTTPS) connection.</span>
+      </esp-web-install-button>
+      <p class="inst-muted inst-small">Version <span id="inst-version"></span> · Chrome or Edge on a computer, Chrome on Android (USB-OTG) · not on iPhone or iPad · USB data cable</p>
+    </section>
+  </form>
+
+  <details class="inst-help" id="inst-help">
+    <summary>Troubleshooting</summary>
+    <h3>“Failed to open serial port”</h3>
+    <ul>
+      <li>Close every program that uses the port: serial monitors in VS Code, PlatformIO, ESP-IDF, Arduino IDE or another browser tab.</li>
+      <li><strong>Linux:</strong> install the udev rule once, then unplug and plug in the board:
+        <pre><code>curl -fsSL https://sensmonitor.com/firmware/installer/70-sensmonitor-serial.rules \
+  | sudo tee /etc/udev/rules.d/70-sensmonitor-serial.rules &gt;/dev/null
+sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</code></pre>
+        On systems without systemd, add your user to the <code>dialout</code> group (<code>uucp</code> on Arch) and log in again:
+        <pre><code>sudo usermod -aG dialout $USER</code></pre>
+      </li>
+    </ul>
+    <h3>The board does not show up in the port list</h3>
+    <ul>
+      <li>Use a USB <em>data</em> cable; many charging cables have no data lines.</li>
+      <li><strong>Windows:</strong> boards with a CH340/CH343 USB chip may need the
+        <a href="https://www.wch-ic.com/downloads/CH343SER_EXE.html" target="_blank" rel="noopener">WCH driver</a>,
+        boards with CP210x the
+        <a href="https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener">Silicon Labs driver</a>.</li>
+      <li>Boards with two USB ports: try the other one. ESP32-S3 boards show the native port as <em>USB JTAG/serial debug unit</em>.</li>
+    </ul>
+    <h3>Installation stops while connecting</h3>
+    <ul>
+      <li>Put the board in download mode by hand: hold <strong>BOOT</strong>, press and release <strong>RESET</strong> (EN), release <strong>BOOT</strong>, then click <em>Connect and install</em> again.</li>
+      <li>After installing in download mode, press <strong>RESET</strong> once to start the firmware.</li>
+    </ul>
+  </details>
+
+  <section class="inst-after">
+    <h2>After installation</h2>
+    <ol>
+      <li>The board restarts and connects to the mobile network.</li>
+      <li>It prints its serial number on the USB serial port, e.g. <code>SM-ESP32-A1B2C3D4E5F6</code>. It is also shown by the ESP Web Tools <em>Logs &amp; Console</em> option.</li>
+      <li>Add the device with that serial number in the <a href="https://app.sensmonitor.com/" target="_blank" rel="noopener">SensMonitor app</a>.</li>
+    </ol>
+  </section>
+
+  <p class="inst-credit">Flashing by <a href="https://github.com/esphome/esp-web-tools" target="_blank" rel="noopener">ESP Web Tools</a> · <a href="https://github.com/sensmonitor/smonitor-iot" target="_blank" rel="noopener">firmware on GitHub</a></p>
+</div>
